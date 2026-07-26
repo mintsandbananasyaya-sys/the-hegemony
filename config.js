@@ -67,6 +67,30 @@ function allManagedRoleIds() {
   return [...new Set([...rankIds, ...divisionIds])];
 }
 
+// Given a member's Discord role IDs (as returned by the OAuth2 "get guild
+// member" endpoint, or by discord.js), figure out their highest tracked
+// rank. Sovereign wins outright; otherwise the highest-order division rank
+// wins over entry-ladder ranks (a member shouldn't hold both, but this stays
+// safe if roles were ever edited by hand outside the bot).
+function deriveRankFromRoleIds(roleIds) {
+  const idSet = new Set(roleIds || []);
+
+  const sovereign = getRank('sovereign');
+  if (rankRoleId(sovereign) && idSet.has(rankRoleId(sovereign))) return sovereign;
+
+  const divisionMatches = RANKS.filter((r) => r.division && idSet.has(rankRoleId(r)));
+  if (divisionMatches.length) {
+    return divisionMatches.sort((a, b) => b.order - a.order)[0];
+  }
+
+  const entryMatches = entryLadder().filter((r) => idSet.has(rankRoleId(r)));
+  if (entryMatches.length) {
+    return entryMatches.sort((a, b) => b.order - a.order)[0];
+  }
+
+  return null;
+}
+
 module.exports = {
   DIVISIONS,
   RANKS,
@@ -76,4 +100,5 @@ module.exports = {
   entryLadder,
   divisionTrack,
   allManagedRoleIds,
+  deriveRankFromRoleIds,
 };

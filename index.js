@@ -3,26 +3,49 @@
 // ==========================================================================
 
 require('dotenv').config();
-const http = require('http');
+const path = require('path');
+const express = require('express');
+const session = require('express-session');
 const { Client, GatewayIntentBits, Events } = require('discord.js');
 const db = require('./db');
 const { handlers, isSovereign } = require('./commands');
+const { registerAuthRoutes } = require('./oauth');
+
+if (!process.env.SESSION_SECRET) {
+  console.warn('[auth] SESSION_SECRET is not set — using an insecure default. Set it in .env before going live.');
+}
+if (!process.env.DISCORD_CLIENT_SECRET) {
+  console.warn('[auth] DISCORD_CLIENT_SECRET is not set — Discord login will fail until you add it to .env.');
+}
 
 // ---------------------------------------------------------------------------
-// Keep-alive HTTP server
-// Render's free tier only offers Web Services, which sleep after 15 minutes
-// with no HTTP traffic. This tiny server gives an external pinger (e.g.
-// UptimeRobot, cron-job.org) something to hit every 10-15 minutes so the
-// service — and the Discord bot running alongside it — never sleeps.
-// Not needed if you're running this as a paid Background Worker instead.
+// Web app: serves the website (public/) and handles Discord OAuth2 login.
+// This same process doubles as the keep-alive target for Render's free tier
+// — an external pinger hitting any page keeps the service (and the bot
+// connection running alongside it) from sleeping.
 // ---------------------------------------------------------------------------
-const PORT = process.env.PORT || 3000;
-http
-  .createServer((req, res) => {
-    res.writeHead(200, { 'Content-Type': 'text/plain' });
-    res.end('The Hegemony bot is online.');
+const app = express();
+const isHttps = (process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || '').startsWith('https');
+app.set('trust proxy', 1); // required on Render for secure cookies to work correctly
+
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || 'dev-only-insecure-secret',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: isHttps,
+      sameSite: 'lax',
+      maxAge: 1000 * 60 * 60 * 24 * 7, // 1 week
+    },
   })
-  .listen(PORT, () => console.log(`Keep-alive server listening on port ${PORT}`));
+);
+
+registerAuthRoutes(app);
+app.use(express.static(path.join(__dirname, 'public')));
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Web server listening on port ${PORT}`));
 
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers],
