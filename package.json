@@ -1,0 +1,15 @@
+{
+  "name": "hegemony-bot",
+  "version": "1.0.0",
+  "description": "Discord bot for The Hegemony — manages rank & division roles, mirrors state to Postgres (Neon) for the website dashboard.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.4.5",
+    "pg": "^8.11.5"
+  }
+}

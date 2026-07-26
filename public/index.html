@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hegemony — Order. Strength. Dominion.</title>
+<meta name="description" content="The official portal of The Hegemony. A nation built on order, strength, and dominion.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =============================== BOOT LOADER =============================== -->
+  <div id="loader" aria-hidden="true">
+    <svg class="loader-seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 4 L90 25 L90 65 L50 96 L10 65 L10 25 Z M50 4 L50 96 M10 25 L90 65 M90 25 L10 65"
+            stroke="#C41E3A" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- ================================== NAVBAR =================================== -->
+  <header class="nav">
+    <div class="wrap">
+      <a href="index.html" class="brand">
+        <svg class="seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 4 L90 25 L90 65 L50 96 L10 65 L10 25 Z M50 4 L50 96 M10 25 L90 65 M90 25 L10 65"
+                stroke="#C41E3A" stroke-width="3"/>
+        </svg>
+        <span class="brand-text">THE <span>HEGEMONY</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="nation.html">The Hegemony</a>
+        <a href="military.html">Military</a>
+        <a href="territory.html">Territory</a>
+        <a href="news.html">News</a>
+        <a href="join.html">Join</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="dashboard.html" class="nav-dash">Dashboard</a>
+        <a href="join.html" class="btn btn-primary">Join Nation</a>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================== MOBILE MENU =============================== -->
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="nation.html">The Hegemony</a>
+    <a href="military.html">Military</a>
+    <a href="territory.html">Territory</a>
+    <a href="news.html">News</a>
+    <a href="join.html">Join</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+
+  <!-- ================================== HERO ==================================== -->
+  <section class="hero">
+    <canvas id="hero-canvas" class="hero-canvas"></canvas>
+    <div class="hero-vignette"></div>
+    <div class="hero-frame">
+      <span class="hf-tr"></span><span class="hf-bl"></span>
+    </div>
+
+    <div class="hero-inner">
+      <svg class="hero-seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 4 L90 25 L90 65 L50 96 L10 65 L10 25 Z M50 4 L50 96 M10 25 L90 65 M90 25 L10 65"
+              stroke="#C41E3A" stroke-width="2"/>
+      </svg>
+      <h1>THE <span class="hl">HEGEMONY</span></h1>
+      <p class="hero-motto">Order. Strength. Dominion.</p>
+      <div class="hero-actions">
+        <a href="join.html" class="btn btn-primary">
+          Join Nation
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 5.4A18 18 0 0015.6 4l-.3.5a13 13 0 014 1.7 15 15 0 00-13.4 0A13 13 0 015.9 4.5L5.6 4a18 18 0 00-4.7 1.4C-.4 10 -.9 14.4.3 18.7a18 18 0 005.4 2.7l1-1.6a11.6 11.6 0 01-1.9-.9c.2-.1.3-.3.5-.4a12.9 12.9 0 0011.4 0c.2.1.3.3.5.4-.6.4-1.2.6-1.9.9l1 1.6a18 18 0 005.4-2.7c1.4-5-.1-9.3-1.9-13.3zM8 15.3c-1 0-1.9-1-1.9-2.1 0-1.2.8-2.2 1.9-2.2s1.9 1 1.9 2.2c0 1.1-.8 2.1-1.9 2.1zm8 0c-1 0-1.9-1-1.9-2.1 0-1.2.8-2.2 1.9-2.2s1.9 1 1.9 2.2c0 1.1-.9 2.1-1.9 2.1z"/></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- ================================== ABOUT ==================================== -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-copy" data-reveal>
+          <span class="eyebrow">About The Hegemony</span>
+          <h2>A nation forged in order,<br>held together by strength.</h2>
+          <p class="lede">The Hegemony is not a settlement — it is a government. Founded on the principle that lasting power comes from structure, not chaos, we organise our citizens into ranks, divisions, and duties, each accountable to the whole.</p>
+          <p>Where other nations rise from a single ambitious build, The Hegemony was drafted like a constitution: a chain of command, a military doctrine, and a code of conduct that every citizen swears to on entry. What began as a founding council of six now governs a growing dominion of settlements, outposts, and sworn citizens across the continent.</p>
+          <div class="stat-row">
+            <div class="stat"><b>03</b><span>Military Divisions</span></div>
+            <div class="stat"><b>13</b><span>Ranks of Command</span></div>
+            <div class="stat"><b>01</b><span>Sovereign</span></div>
+          </div>
+        </div>
+
+        <div class="values-grid" data-reveal data-reveal-delay="1">
+          <div class="value-card">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M5 7h14M8 7l-4 7a4 4 0 008 0l-4-7zM16 7l-4 7a4 4 0 008 0l-4-7z"/></svg>
+            <h4>Order</h4>
+            <p>Every citizen holds a rank. Every rank holds a duty.</p>
+          </div>
+          <div class="value-card">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+            <h4>Strength</h4>
+            <p>Doctrine and discipline over numbers alone.</p>
+          </div>
+          <div class="value-card">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21v-7a8 8 0 0116 0v7M2 21h20M9 21v-4h6v4"/></svg>
+            <h4>Dominion</h4>
+            <p>Territory held is territory governed, not just claimed.</p>
+          </div>
+          <div class="value-card">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+            <h4>Loyalty</h4>
+            <p>Sworn once, honoured always — to nation before self.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ MILITARY DIVISIONS ============================== -->
+  <section class="divisions" id="military">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Military Divisions</span>
+          <h2>Three branches. One command.</h2>
+        </div>
+        <a href="military.html" class="view-all">Full Command Structure →</a>
+      </div>
+
+      <div class="division-grid">
+        <article class="division-card" data-reveal>
+          <span class="division-index">DIV. I — OFFENSE</span>
+          <svg class="division-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M3 21l7-7M14 3l7 7-9 9-4-4 9-9zM17 6l1 1"/>
+          </svg>
+          <h3>The Spear</h3>
+          <span class="role">Offensive Warfare</span>
+          <p>The tip of the Hegemony's blade. Trained for raids, sieges, and open conflict — The Spear moves first and strikes decisively.</p>
+          <a href="military.html#spear" class="division-link">View Division <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="division-card" data-reveal data-reveal-delay="1">
+          <span class="division-index">DIV. II — DEFENSE</span>
+          <svg class="division-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/>
+          </svg>
+          <h3>The Bulwark</h3>
+          <span class="role">Homeland Defence</span>
+          <p>The wall that does not break. The Bulwark fortifies our capital, garrisons our settlements, and answers every siege in kind.</p>
+          <a href="military.html#bulwark" class="division-link">View Division <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="division-card" data-reveal data-reveal-delay="2">
+          <span class="division-index">DIV. III — INTEL</span>
+          <svg class="division-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <h3>The Eye</h3>
+          <span class="role">Strategy &amp; Reconnaissance</span>
+          <p>Nothing moves against The Hegemony unseen. The Eye maps the continent, reads the enemy, and plans three moves ahead.</p>
+          <a href="military.html#eye" class="division-link">View Division <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================== NEWS ====================================== -->
+  <section class="news" id="news">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Latest News</span>
+          <h2>Dispatches from the capital.</h2>
+        </div>
+        <a href="news.html" class="view-all">All Dispatches →</a>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card" data-reveal>
+          <div class="news-media"><span class="news-tag">Founding</span></div>
+          <div class="news-body">
+            <span class="news-date">Season 1 · Day 1</span>
+            <h3>The Hegemony is founded on the eastern continent</h3>
+            <p>The founding council ratifies the charter and raises the capital's first walls, opening citizenship to the first wave of applicants.</p>
+            <a href="news.html" class="news-read">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="news-card" data-reveal data-reveal-delay="1">
+          <div class="news-media"><span class="news-tag">Military</span></div>
+          <div class="news-body">
+            <span class="news-date">Season 1 · Day 4</span>
+            <h3>The Spear completes first offensive drills</h3>
+            <p>Recruits of the offensive division clear their opening evaluation, with the top performers promoted into the vanguard.</p>
+            <a href="news.html" class="news-read">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="news-card" data-reveal data-reveal-delay="2">
+          <div class="news-media"><span class="news-tag">Recruitment</span></div>
+          <div class="news-body">
+            <span class="news-date">Season 1 · Day 6</span>
+            <h3>Citizenship applications now open</h3>
+            <p>The Hegemony opens formal applications ahead of Season 1, with review panels standing by across all three divisions.</p>
+            <a href="join.html" class="news-read">Read More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== LEADERSHIP ==================================== -->
+  <section class="leadership" id="leadership">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Leadership Preview</span>
+          <h2>The command that governs the Hegemony.</h2>
+        </div>
+        <a href="nation.html#leadership" class="view-all">Full Leadership →</a>
+      </div>
+
+      <div class="leader-grid">
+        <div class="leader-card" data-reveal>
+          <div class="leader-avatar">SV</div>
+          <h4>Sovereign</h4>
+          <span class="leader-rank">Supreme Command</span>
+          <span class="leader-div">All Divisions</span>
+        </div>
+        <div class="leader-card" data-reveal data-reveal-delay="1">
+          <div class="leader-avatar">WM</div>
+          <h4>Warmaster</h4>
+          <span class="leader-rank">Division Commander</span>
+          <span class="leader-div">The Spear</span>
+        </div>
+        <div class="leader-card" data-reveal data-reveal-delay="2">
+          <div class="leader-avatar">HW</div>
+          <h4>High Warden</h4>
+          <span class="leader-rank">Division Commander</span>
+          <span class="leader-div">The Bulwark</span>
+        </div>
+        <div class="leader-card" data-reveal data-reveal-delay="3">
+          <div class="leader-avatar">GS</div>
+          <h4>Grand Strategos</h4>
+          <span class="leader-rank">Division Commander</span>
+          <span class="leader-div">The Eye</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================= CTA BAND ===================================== -->
+  <section class="cta-band">
+    <div class="wrap" data-reveal>
+      <h2>The dominion is expanding.</h2>
+      <p>Season 1 citizenship is open. Take your oath, choose your division, and take your place in the chain of command.</p>
+      <div class="cta-actions">
+        <a href="join.html" class="btn btn-primary">
+          Join Nation
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 5.4A18 18 0 0015.6 4l-.3.5a13 13 0 014 1.7 15 15 0 00-13.4 0A13 13 0 015.9 4.5L5.6 4a18 18 0 00-4.7 1.4C-.4 10 -.9 14.4.3 18.7a18 18 0 005.4 2.7l1-1.6a11.6 11.6 0 01-1.9-.9c.2-.1.3-.3.5-.4a12.9 12.9 0 0011.4 0c.2.1.3.3.5.4-.6.4-1.2.6-1.9.9l1 1.6a18 18 0 005.4-2.7c1.4-5-.1-9.3-1.9-13.3zM8 15.3c-1 0-1.9-1-1.9-2.1 0-1.2.8-2.2 1.9-2.2s1.9 1 1.9 2.2c0 1.1-.8 2.1-1.9 2.1zm8 0c-1 0-1.9-1-1.9-2.1 0-1.2.8-2.2 1.9-2.2s1.9 1 1.9 2.2c0 1.1-.9 2.1-1.9 2.1z"/></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================== FOOTER ====================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <svg class="seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 4 L90 25 L90 65 L50 96 L10 65 L10 25 Z M50 4 L50 96 M10 25 L90 65 M90 25 L10 65" stroke="#C41E3A" stroke-width="3"/>
+            </svg>
+            <span class="brand-text">THE <span>HEGEMONY</span></span>
+          </a>
+          <p>Order. Strength. Dominion. The official portal of a nation governed, not just built.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h5>Nation</h5>
+            <a href="nation.html">The Hegemony</a>
+            <a href="military.html">Military</a>
+            <a href="territory.html">Territory</a>
+          </div>
+          <div class="footer-col">
+            <h5>Involvement</h5>
+            <a href="news.html">News</a>
+            <a href="join.html">Join</a>
+            <a href="dashboard.html">Dashboard</a>
+          </div>
+          <div class="footer-col">
+            <h5>Connect</h5>
+            <a href="#">Discord</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 The Hegemony. All rights reserved.</span>
+        <span>Website v1.0.0 — Season 1</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Discord">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 5.4A18 18 0 0015.6 4l-.3.5a13 13 0 014 1.7 15 15 0 00-13.4 0A13 13 0 015.9 4.5L5.6 4a18 18 0 00-4.7 1.4C-.4 10 -.9 14.4.3 18.7a18 18 0 005.4 2.7l1-1.6a11.6 11.6 0 01-1.9-.9c.2-.1.3-.3.5-.4a12.9 12.9 0 0011.4 0c.2.1.3.3.5.4-.6.4-1.2.6-1.9.9l1 1.6a18 18 0 005.4-2.7c1.4-5-.1-9.3-1.9-13.3zM8 15.3c-1 0-1.9-1-1.9-2.1 0-1.2.8-2.2 1.9-2.2s1.9 1 1.9 2.2c0 1.1-.8 2.1-1.9 2.1zm8 0c-1 0-1.9-1-1.9-2.1 0-1.2.8-2.2 1.9-2.2s1.9 1 1.9 2.2c0 1.1-.9 2.1-1.9 2.1z"/></svg>
+          </a>
+          <a href="#" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.9-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

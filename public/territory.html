@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Territory — The Hegemony</title>
+<meta name="description" content="Territory of The Hegemony. Claims have not yet been established for Season 1.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =============================== BOOT LOADER =============================== -->
+  <div id="loader" aria-hidden="true">
+    <svg class="loader-seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 4 L90 25 L90 65 L50 96 L10 65 L10 25 Z M50 4 L50 96 M10 25 L90 65 M90 25 L10 65"
+            stroke="#C41E3A" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- ================================== NAVBAR =================================== -->
+  <header class="nav">
+    <div class="wrap">
+      <a href="index.html" class="brand">
+        <svg class="seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 4 L90 25 L90 65 L50 96 L10 65 L10 25 Z M50 4 L50 96 M10 25 L90 65 M90 25 L10 65"
+                stroke="#C41E3A" stroke-width="3"/>
+        </svg>
+        <span class="brand-text">THE <span>HEGEMONY</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="nation.html">The Hegemony</a>
+        <a href="military.html">Military</a>
+        <a href="territory.html" class="active">Territory</a>
+        <a href="news.html">News</a>
+        <a href="join.html">Join</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="dashboard.html" class="nav-dash">Dashboard</a>
+        <a href="join.html" class="btn btn-primary">Join Nation</a>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================== MOBILE MENU =============================== -->
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="nation.html">The Hegemony</a>
+    <a href="military.html">Military</a>
+    <a href="territory.html">Territory</a>
+    <a href="news.html">News</a>
+    <a href="join.html">Join</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+
+  <!-- ================================ PAGE HEADER ================================ -->
+  <header class="page-header">
+    <div class="wrap">
+      <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Territory</span></div>
+      <svg class="page-header-seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 4 L90 25 L90 65 L50 96 L10 65 L10 25 Z M50 4 L50 96 M10 25 L90 65 M90 25 L10 65" stroke="#C41E3A" stroke-width="2"/>
+      </svg>
+      <span class="eyebrow">The Dominion</span>
+      <h1>Territory</h1>
+      <p class="lede">Claims have not yet been established. This page will be populated once the Hegemony's capital, settlements, and outposts are confirmed for Season 1.</p>
+    </div>
+  </header>
+
+  <!-- ============================== MAP PLACEHOLDER ================================ -->
+  <section class="map-section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="eyebrow">Territory Map</span>
+          <h2>Awaiting survey.</h2>
+        </div>
+      </div>
+
+      <div class="map-placeholder bracket-frame" data-reveal>
+        <div class="map-scan"></div>
+        <div class="map-status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></svg>
+          <span class="eyebrow">Map Unavailable</span>
+          <h3>No territory data yet</h3>
+          <p>An interactive map will appear here once the Hegemony's borders are drawn.</p>
+        </div>
+      </div>
+
+      <div class="empty-grid" data-reveal data-reveal-delay="1">
+        <div class="empty-card">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+          <h4>Capital</h4>
+          <span class="status-badge"><span class="dot"></span>Not yet established</span>
+        </div>
+        <div class="empty-card">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V10l4-3 4 3v11M12 21v-7l4-3 4 3v7M4 21h16"/></svg>
+          <h4>Settlements</h4>
+          <span class="status-badge"><span class="dot"></span>Not yet established</span>
+        </div>
+        <div class="empty-card">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-6-5.5-6-10a6 6 0 0112 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+          <h4>Outposts</h4>
+          <span class="status-badge"><span class="dot"></span>Not yet established</span>
+        </div>
+        <div class="empty-card">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="3"/></svg>
+          <h4>Future Expansion</h4>
+          <span class="status-badge"><span class="dot"></span>To be announced</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================= CTA BAND ===================================== -->
+  <section class="cta-band">
+    <div class="wrap" data-reveal>
+      <h2>The dominion is expanding.</h2>
+      <p>Season 1 citizenship is open. Take your oath, choose your division, and take your place in the chain of command.</p>
+      <div class="cta-actions">
+        <a href="join.html" class="btn btn-primary">
+          Join Nation
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#" class="btn btn-ghost">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 5.4A18 18 0 0015.6 4l-.3.5a13 13 0 014 1.7 15 15 0 00-13.4 0A13 13 0 015.9 4.5L5.6 4a18 18 0 00-4.7 1.4C-.4 10 -.9 14.4.3 18.7a18 18 0 005.4 2.7l1-1.6a11.6 11.6 0 01-1.9-.9c.2-.1.3-.3.5-.4a12.9 12.9 0 0011.4 0c.2.1.3.3.5.4-.6.4-1.2.6-1.9.9l1 1.6a18 18 0 005.4-2.7c1.4-5-.1-9.3-1.9-13.3zM8 15.3c-1 0-1.9-1-1.9-2.1 0-1.2.8-2.2 1.9-2.2s1.9 1 1.9 2.2c0 1.1-.8 2.1-1.9 2.1zm8 0c-1 0-1.9-1-1.9-2.1 0-1.2.8-2.2 1.9-2.2s1.9 1 1.9 2.2c0 1.1-.9 2.1-1.9 2.1z"/></svg>
+          Discord
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================== FOOTER ====================================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <svg class="seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 4 L90 25 L90 65 L50 96 L10 65 L10 25 Z M50 4 L50 96 M10 25 L90 65 M90 25 L10 65" stroke="#C41E3A" stroke-width="3"/>
+            </svg>
+            <span class="brand-text">THE <span>HEGEMONY</span></span>
+          </a>
+          <p>Order. Strength. Dominion. The official portal of a nation governed, not just built.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h5>Nation</h5>
+            <a href="nation.html">The Hegemony</a>
+            <a href="military.html">Military</a>
+            <a href="territory.html">Territory</a>
+          </div>
+          <div class="footer-col">
+            <h5>Involvement</h5>
+            <a href="news.html">News</a>
+            <a href="join.html">Join</a>
+            <a href="dashboard.html">Dashboard</a>
+          </div>
+          <div class="footer-col">
+            <h5>Connect</h5>
+            <a href="#">Discord</a>
+            <a href="#">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 The Hegemony. All rights reserved.</span>
+        <span>Website v1.0.0 — Season 1</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Discord">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 5.4A18 18 0 0015.6 4l-.3.5a13 13 0 014 1.7 15 15 0 00-13.4 0A13 13 0 015.9 4.5L5.6 4a18 18 0 00-4.7 1.4C-.4 10 -.9 14.4.3 18.7a18 18 0 005.4 2.7l1-1.6a11.6 11.6 0 01-1.9-.9c.2-.1.3-.3.5-.4a12.9 12.9 0 0011.4 0c.2.1.3.3.5.4-.6.4-1.2.6-1.9.9l1 1.6a18 18 0 005.4-2.7c1.4-5-.1-9.3-1.9-13.3zM8 15.3c-1 0-1.9-1-1.9-2.1 0-1.2.8-2.2 1.9-2.2s1.9 1 1.9 2.2c0 1.1-.8 2.1-1.9 2.1zm8 0c-1 0-1.9-1-1.9-2.1 0-1.2.8-2.2 1.9-2.2s1.9 1 1.9 2.2c0 1.1-.9 2.1-1.9 2.1z"/></svg>
+          </a>
+          <a href="#" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.9-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
