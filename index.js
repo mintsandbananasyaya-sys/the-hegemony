@@ -3,9 +3,26 @@
 // ==========================================================================
 
 require('dotenv').config();
+const http = require('http');
 const { Client, GatewayIntentBits, Events } = require('discord.js');
 const db = require('./db');
 const { handlers, isSovereign } = require('./commands');
+
+// ---------------------------------------------------------------------------
+// Keep-alive HTTP server
+// Render's free tier only offers Web Services, which sleep after 15 minutes
+// with no HTTP traffic. This tiny server gives an external pinger (e.g.
+// UptimeRobot, cron-job.org) something to hit every 10-15 minutes so the
+// service — and the Discord bot running alongside it — never sleeps.
+// Not needed if you're running this as a paid Background Worker instead.
+// ---------------------------------------------------------------------------
+const PORT = process.env.PORT || 3000;
+http
+  .createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('The Hegemony bot is online.');
+  })
+  .listen(PORT, () => console.log(`Keep-alive server listening on port ${PORT}`));
 
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers],

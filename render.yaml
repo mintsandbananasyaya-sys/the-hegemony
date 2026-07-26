@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: hegemony-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ROLE_ID_SOVEREIGN
+        sync: false
+      - key: ROLE_ID_LEGIONARY
+        sync: false
+      - key: ROLE_ID_INITIATE
+        sync: false
+      - key: ROLE_ID_CITIZEN
+        sync: false
+      - key: ROLE_ID_DIVISION_SPEAR
+        sync: false
+      - key: ROLE_ID_DIVISION_BULWARK
+        sync: false
+      - key: ROLE_ID_DIVISION_EYE
+        sync: false
+      - key: ROLE_ID_VANGUARD
+        sync: false
+      - key: ROLE_ID_LEGION_CAPTAIN
+        sync: false
+      - key: ROLE_ID_WARMASTER
+        sync: false
+      - key: ROLE_ID_SENTINEL
+        sync: false
+      - key: ROLE_ID_SHIELD_CAPTAIN
+        sync: false
+      - key: ROLE_ID_HIGH_WARDEN
+        sync: false
+      - key: ROLE_ID_STRATEGIST
+        sync: false
+      - key: ROLE_ID_INTELLIGENCE_CAPTAIN
+        sync: false
+      - key: ROLE_ID_GRAND_STRATEGOS
+        sync: false
