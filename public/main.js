@@ -6,6 +6,7 @@
    3. Scroll-reveal (IntersectionObserver)
    4. Ember / fog canvas background for the hero
    5. Division card cursor-glow
+   6. Dashboard login card (Discord OAuth2)
    ========================================================================== */
 
 (function () {
@@ -192,11 +193,82 @@
     });
   }
 
+  /* -------------------- 6. Dashboard login card (Discord OAuth2) -------------
+     Looks for #auth-card on the page (currently only dashboard.html). Calls
+     the bot's /api/me endpoint to find out if this browser has an active
+     login session, and renders either a "Login with Discord" button or the
+     member's tracked rank/division pulled live from Discord roles. */
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str == null ? '' : String(str);
+    return div.innerHTML;
+  }
+
+  function initDashboardAuth() {
+    var mount = document.getElementById('auth-card');
+    if (!mount) return;
+
+    var params = new URLSearchParams(window.location.search);
+    var loginStatus = params.get('login');
+
+    var statusMessages = {
+      'not-a-member': "That Discord account isn't a member of The Hegemony's server.",
+      denied: 'Login was cancelled.',
+      error: 'Something went wrong logging in — try again.'
+    };
+
+    function renderLoggedOut() {
+      var note = statusMessages[loginStatus];
+      mount.innerHTML =
+        '<span class="eyebrow" style="justify-content:center;">Citizen Access</span>' +
+        '<h3 style="margin-top:14px;">Not Logged In</h3>' +
+        (note ? '<p class="auth-note">' + escapeHtml(note) + '</p>' : '<p class="auth-note">Log in with Discord to see your rank and division.</p>') +
+        '<div class="auth-actions">' +
+        '<a href="/auth/discord" class="btn btn-primary">Login with Discord</a>' +
+        '</div>';
+    }
+
+    function renderLoggedIn(state) {
+      var initials = (state.nickname || state.username || '??').slice(0, 2).toUpperCase();
+      mount.innerHTML =
+        '<div class="auth-avatar">' + escapeHtml(initials) + '</div>' +
+        '<h3>' + escapeHtml(state.nickname || state.username) + '</h3>' +
+        '<span class="leader-rank">' + escapeHtml(state.rankLabel || 'Foreign') + '</span>' +
+        (state.division ? '<span class="leader-div">' + escapeHtml(state.division) + '</span>' : '') +
+        '<div class="auth-actions">' +
+        '<button type="button" class="btn btn-ghost" id="logout-btn">Log Out</button>' +
+        '</div>';
+
+      var logoutBtn = document.getElementById('logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          fetch('/auth/logout', { method: 'POST' })
+            .then(function () { window.location.href = '/dashboard.html'; })
+            .catch(function () { window.location.reload(); });
+        });
+      }
+    }
+
+    fetch('/api/me')
+      .then(function (r) { return r.json(); })
+      .then(function (state) {
+        if (state && state.loggedIn) {
+          renderLoggedIn(state);
+        } else {
+          renderLoggedOut();
+        }
+      })
+      .catch(function () {
+        renderLoggedOut();
+      });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initLoader();
     initNav();
     initReveal();
     initHeroCanvas();
     initCardGlow();
+    initDashboardAuth();
   });
 })();

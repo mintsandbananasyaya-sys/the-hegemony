@@ -724,6 +724,34 @@ section{ position: relative; padding: 140px 0; }
 @keyframes draw{ to{ stroke-dashoffset: 0; } }
 
 /* --------------------------------- Responsive ---------------------------------*/
+
+/* ------------------------------ Auth / Dashboard Card ------------------------------
+   The "Login with Discord" / logged-in profile panel shown on the Dashboard.
+   Deliberately echoes .supreme-card's centered bracket-frame treatment. */
+.auth-card{
+  max-width: 440px;
+  margin: 0 auto;
+  background: linear-gradient(160deg, var(--panel-raised), var(--panel));
+  border: 1px solid var(--border-crimson);
+  padding: 44px 36px;
+  text-align: center;
+}
+.auth-card .auth-avatar{
+  width: 64px; height: 64px;
+  margin: 0 auto 20px;
+  border: 1px solid var(--border-crimson);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--crimson-400);
+  background: linear-gradient(160deg, rgba(196,30,58,0.14), transparent);
+}
+.auth-card h3{ font-size: 1.4rem; }
+.auth-card p.auth-note{ color: var(--text-mid); font-size: 0.88rem; margin: 10px 0 22px; line-height: 1.6; }
+.auth-card .leader-rank, .auth-card .leader-div{ display: block; margin-top: 6px; }
+.auth-card .auth-actions{ margin-top: 26px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.auth-card .btn{ width: 100%; justify-content: center; }
+@media (min-width: 480px){
+  .auth-card .btn{ width: auto; }
+}
 @media (max-width: 1080px){
   .division-grid{ grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .leader-grid{ grid-template-columns: repeat(2, 1fr); }
